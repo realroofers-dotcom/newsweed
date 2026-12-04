@@ -1,0 +1,84 @@
+<!-- BUILT 2026-12-04 · newsweed story-1a
+     "Tell your story" (Mark 2026-12-04: "we need to attract people that have a story to tell").
+     Form -> /api/stories (KV story:*), PRIVATE. The editor reads each one (tips-admin.html > Reader stories)
+     and contacts the writer before anything is published. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell your story — Newsweed</title>
+<meta name="description" content="Something happened to you, your town or your business that nobody covered? Tell it to Newsweed. The editor reads every story.">
+<link rel="canonical" href="https://newsweed.com/story">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Newsweed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tell your story — Newsweed">
+<meta property="og:description" content="Something happened to you, your town or your business that nobody covered? Tell it to Newsweed.">
+<meta property="og:url" content="https://newsweed.com/story">
+<meta property="og:image" content="https://newsweed.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2470">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nw.css?v=4g">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>.st-count{font-size:12px;color:#666;text-align:right;margin-top:-6px} .st-ok{display:flex;gap:8px;align-items:flex-start;font-size:14px} .st-ok input{margin-top:3px}</style>
+</head>
+<body>
+<div id="nw-top"></div>
+
+<main class="page">
+  <h1>Tell your story</h1>
+  <p class="lede">Something happened to you, your family, your town or your business, and nobody covered it? Tell it here. The editor reads every story and contacts you before anything is published.</p>
+
+  <form class="form box" id="stForm" style="padding:22px">
+    <div class="row2">
+      <input type="text" id="name" placeholder="Your name" autocomplete="name" required maxlength="120">
+      <input type="email" id="email" placeholder="Your email" autocomplete="email" required maxlength="200">
+    </div>
+    <div class="row2">
+      <input type="tel" id="phone" placeholder="Phone (optional)" autocomplete="tel" maxlength="40">
+      <input type="text" id="place" placeholder="Town and state" maxlength="120">
+    </div>
+    <label for="headline" class="vh">Headline</label>
+    <input type="text" id="headline" placeholder="Your story in one line" required maxlength="160">
+    <label for="story" class="vh">Your story</label>
+    <textarea id="story" placeholder="What happened, when, where, and who was involved. Plain words are best." maxlength="12000" required style="min-height:260px"></textarea>
+    <div class="st-count"><span id="stCount">0</span> / 12,000</div>
+    <label class="st-ok"><input type="checkbox" id="ok"> <span>This story is true, and it is mine to tell.</span></label>
+    <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="btn" type="submit" id="stBtn">Send my story</button></div>
+    <div class="status" id="stStatus" role="status" aria-live="polite"></div>
+    <div class="fine">Your email and phone are never published or shared. Nothing runs without your OK.</div>
+  </form>
+
+  <div style="margin-top:24px" class="note">
+    A reporter? <a href="/newsroom.html#roster" style="color:var(--navy)">Join the Newsweed roster</a> and file under your own name. A short tip instead of a story? <a href="/newsroom.html#tipline" style="color:var(--navy)">Use the tip line</a>. Local papers that closed or were sold: <a href="/papers.html" style="color:var(--navy)">see the list</a>.
+  </div>
+</main>
+
+<div id="nw-foot" data-build="Built 2026-12-04 · story-1a"></div>
+<script src="/nw.js?v=4q"></script>
+<script>
+(function () {
+  var form = document.getElementById("stForm"), story = document.getElementById("story");
+  function v(id) { return document.getElementById(id).value.trim(); }
+  story.addEventListener("input", function () { document.getElementById("stCount").textContent = story.value.length.toLocaleString("en-US"); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("stBtn"), st = document.getElementById("stStatus");
+    btn.disabled = true; st.className = "status"; st.textContent = "";
+    NW.post("/api/stories", { name: v("name"), email: v("email"), phone: v("phone"), place: v("place"), headline: v("headline"), story: v("story"), ok: document.getElementById("ok").checked, website: v("website") })
+      .then(function (d) {
+        if (d.success) { st.textContent = "Thank you. Your story is with the editor, who will contact you before anything is published."; form.reset(); document.getElementById("stCount").textContent = "0"; }
+        else { st.textContent = d.error || "Something went wrong."; st.className = "status err"; }
+      })
+      .catch(function () { st.textContent = "Something went wrong. Please try again."; st.className = "status err"; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -43,4 +43,6 @@
   <url><loc>https://newsweed.com/story-payola</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://newsweed.com/movies</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://newsweed.com/story-barber</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://newsweed.com/papers</loc><lastmod>2026-12-04</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://newsweed.com/story</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

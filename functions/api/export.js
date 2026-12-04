@@ -119,6 +119,20 @@ export async function onRequestGet(context) {
       );
     }
 
+    // ---- Reader stories (stories-1a, 2026-12-04) ----
+    if (type === "stories") {
+      const recs = await readAll(context.env, "story:");
+      const rows = recs
+        .map(r => r.data || {})
+        .sort((a, b) => (String(a.submitted) < String(b.submitted) ? 1 : -1))
+        .map(d => [d.submitted, d.status, d.name, d.email, d.phone, d.place, d.headline, d.story, d.country]);
+      return csvFile(
+        ["Submitted", "Status", "Name", "Email", "Phone", "Place", "Headline", "Story", "Country"],
+        rows,
+        "newsweed-stories-" + stamp() + ".csv"
+      );
+    }
+
     // ---- Chat members ----
     if (type === "members") {
       const recs = await readAll(context.env, "member:");

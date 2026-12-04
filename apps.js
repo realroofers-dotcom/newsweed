@@ -1,4 +1,4 @@
-/* apps.js — BUILT 2026-09-29 · apps-1g (2026-11-04: Legal tile; 1f 2026-10-16: Obituaries and All sections tiles, icons exported for sections.html; 1e + Contests tile; 1c video icon for any contributor who files one; 1b Luis video icon)
+/* apps.js — BUILT 2026-09-29 · apps-1h (2026-12-04: Tell your story + Papers closed & sold tiles; 2026-11-04: Legal tile; 1f 2026-10-16: Obituaries and All sections tiles, icons exported for sections.html; 1e + Contests tile; 1c video icon for any contributor who files one; 1b Luis video icon)
    Newsweed on the phone is icon driven (Mark, 29 Sep 2026): "icons for every section: news, then dating,
    then classifieds, then all other sections. When a user scrolls they should get what they want fast.
    Squeeze ads in between on the scroll, in text form, small letters only, so as not to interfere."
@@ -48,6 +48,8 @@
     trophy: '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/>',
     video: '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>',
     obits: '<path d="M12 3c1.6 2.1 2.6 3.5 2.6 5.1a2.6 2.6 0 0 1-5.2 0C9.4 6.5 10.4 5.1 12 3z"/><rect x="9.3" y="11" width="5.4" height="9.5" rx="1"/><path d="M6.5 20.5h11"/>',
+    story: '<path d="M4 20.5h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17.5z"/><path d="M13.5 8.5l3 3"/><path d="M12 20.5h8"/>',   // 2026-12-04 story-1a: pen
+    papers: '<path d="M4 5h12v14H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M16 8h4v8.5a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M7.5 8.5l5 5M12.5 8.5l-5 5"/>',   // 2026-12-04 papers-1a: newspaper crossed
     directory: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'
   };
 
@@ -57,11 +59,13 @@
     ["/dating.html", "Dating", "dating", "#c2185b"],
     ["/classifieds.html", "Classifieds", "classifieds", "#058a44"],
     ["/obituaries.html", "Obituaries", "obits", "#37474f"],   // 2026-10-16 obituaries-1a
+    ["/story.html", "Tell your story", "story", "#c77f1c"],   // 2026-12-04 story-1a (Mark: attract people that have a story to tell)
     ["/states.html", "50 States", "states", "#2e3192"],
     ["/#markets", "Markets", "markets", "#0b6b3a"],
     ["/corruptmen.html", "CorruptMen", "corrupt", "#b3261e"],
     ["/dui.html", "Crime & DUI", "dui", "#7a1f16"],
     ["/legal.html", "Legal", "legal", "#1d2470"],   // 2026-11-04 legal-1a
+    ["/papers.html", "Papers closed", "papers", "#b3261e"],   // 2026-12-04 papers-1a (newspapers closed and sold, daily)
     ["/events.html", "Events", "events", "#c77f1c"],
     ["/contests.html", "Contests", "trophy", "#b8860b"],
     ["/chat.html", "Chat", "chat", "#4145b0"],
@@ -102,6 +106,8 @@
     ["https://lovappy.news", "Lovappy.news", "Compatibility? Voice introductions by state."],
     ["/classifieds.html#post", "Newsweed Classifieds", "Post a free ad today."],
     ["/newsroom.html#roster", "Report for Newsweed", "Journalists: get known. Your name, your page, our readers. Subject to approval."],
+    ["/papers.html", "Newspapers closed and sold", "Local papers that closed or changed hands, updated every day."],
+    ["/story.html", "Tell your story", "Something happened and nobody covered it? Tell it to Newsweed."],
     ["/newsroom.html#roster", "Students: be on video", "Passion for your story? Tell it on camera for Newsweed readers. Subject to approval."],
     ["https://jobcreation.us", "JobCreation.us", "Where federal contract money lands, and the jobs it pays for."]
   ];

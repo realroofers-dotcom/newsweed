@@ -1,0 +1,123 @@
+<!-- BUILT 2026-12-04 · newsweed papers-1a
+     Newspapers closed and sold. Mark 2026-12-04: "lets keep track of newspapers closing and sold that is an opportunity
+     for newsweed" / "a list should be posted on newsweed and updated daily with readership numbers please" / "we also need
+     journalists and we need to attract people that have a story to tell".
+     Data: presslist worker (paperwatch-1a) ?papers=1 - trade-press reports read twice an hour; a paper is listed only when
+     one sentence of the report names it and says what happened; readers only with the report's own words. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newspapers closed and sold — Newsweed</title>
+<meta name="description" content="Local newspapers that closed, stopped printing or were sold, updated every day from published reports, with readership where it was reported.">
+<link rel="canonical" href="https://newsweed.com/papers">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Newsweed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Newspapers closed and sold — Newsweed">
+<meta property="og:description" content="Local newspapers that closed, stopped printing or were sold, updated every day from published reports.">
+<meta property="og:url" content="https://newsweed.com/papers">
+<meta property="og:image" content="https://newsweed.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2470">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nw.css?v=4g">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>
+  .pw-stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+  .pw-stat{flex:1 1 150px;border:1px solid var(--rule,#d9d9d9);border-radius:10px;padding:10px 14px;background:#fff}
+  .pw-stat b{display:block;font-family:"Archivo Black",sans-serif;font-size:26px;color:var(--navy,#1d2470)}
+  .pw-stat span{font-size:13px;color:#555}
+  .pw-row{border-top:1px solid var(--rule,#e3e3e3);padding:12px 2px}
+  .pw-row h3{margin:0 0 3px;font-family:Fraunces,serif;font-size:20px}
+  .pw-kind{display:inline-block;font:700 11px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;padding:4px 7px;border-radius:4px;color:#fff;background:#b3261e;margin-right:6px;vertical-align:2px}
+  .pw-kind.sold,.pw-kind.merged{background:#1d2470}
+  .pw-kind.print{background:#c77f1c}
+  .pw-meta{font-size:14px;color:#444}
+  .pw-readers{font-size:14px;margin-top:4px}
+  .pw-src{font-size:13px;color:#666;margin-top:4px}
+  .pw-src a{color:var(--navy,#1d2470)}
+  .pw-filter{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+  .pw-filter select,.pw-filter input{padding:8px;border:1px solid #ccc;border-radius:6px;font:inherit;max-width:100%}
+  .pw-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:22px 0}
+  .pw-cta .box h3{margin-top:0}
+</style>
+</head>
+<body>
+<div id="nw-top"></div>
+
+<main class="page">
+  <h1>Newspapers closed and sold</h1>
+  <p class="lede">Local newspapers are closing, stopping their presses and changing hands. This list is updated every day from published reports. Each line says who reported it, so you can read the report yourself.</p>
+
+  <div class="pw-stats" aria-live="polite">
+    <div class="pw-stat"><b id="pwN">…</b><span>papers on the list</span></div>
+    <div class="pw-stat"><b id="pwR">…</b><span>readers, where the report gave a number</span></div>
+    <div class="pw-stat"><b id="pwU">…</b><span>last updated</span></div>
+  </div>
+
+  <div class="pw-cta">
+    <div class="box navy" style="padding:16px"><h3>Lost your paper? Keep reporting.</h3><p>Journalists from closed papers: report for Newsweed under your own name, with your own page and our readers.</p><a class="btn" href="/newsroom.html#roster">Join the roster</a></div>
+    <div class="box" style="padding:16px"><h3>Have a story to tell?</h3><p>Something happened to you, your town or your business that nobody covered? Tell it to Newsweed.</p><a class="btn" href="/story.html">Tell your story</a></div>
+  </div>
+
+  <div class="pw-filter">
+    <label class="vh" for="pwKind">What happened</label>
+    <select id="pwKind"><option value="">Everything</option><option value="closed">Closed or closing</option><option value="print">Print ended or cut</option><option value="sold">Sold or merged</option></select>
+    <label class="vh" for="pwState">State</label>
+    <select id="pwState"><option value="">All states</option></select>
+    <label class="vh" for="pwQ">Search</label>
+    <input id="pwQ" type="search" placeholder="Paper or town">
+  </div>
+  <div id="pwList"><p class="note">Loading the list…</p></div>
+
+  <p class="note" style="margin-top:22px">How this list is made: a program reads the newspaper trade press (Poynter, Nieman Lab, Columbia Journalism Review, the Colorado Media Project and CoLab) twice an hour. A paper is listed only when one sentence of a report names it and says what happened. Readers are shown only when the report gives the number, in its own words. Something missing or wrong? <a href="/newsroom.html#tipline" style="color:var(--navy)">Tell us</a>.</p>
+</main>
+
+<div id="nw-foot" data-build="Built 2026-12-04 · papers-1a"></div>
+<script src="/nw.js?v=4q"></script>
+<script>
+(function () {
+  var API = "https://presslist.realroofers.workers.dev/?papers=1";
+  var rows = [], E = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var LABEL = { "closed": "Closed", "closing": "Closing", "print ended": "Print ended", "print days cut": "Print days cut", "sold": "Sold", "merged": "Merged" };
+  function cls(k) { return k === "sold" || k === "merged" ? k : (k.indexOf("print") === 0 ? "print" : "closed"); }
+  function day(s) { if (!s) return ""; var d = new Date(String(s).slice(0, 10) + "T12:00:00Z"); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+  function draw() {
+    var k = document.getElementById("pwKind").value, st = document.getElementById("pwState").value, q = document.getElementById("pwQ").value.trim().toLowerCase();
+    var out = rows.filter(function (r) {
+      if (k && cls(r.kind) !== k && !(k === "sold" && r.kind === "merged")) return false;
+      if (st && r.state !== st) return false;
+      if (q && (r.paper + " " + (r.town || "")).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var el = document.getElementById("pwList");
+    if (!rows.length) { el.innerHTML = '<p class="note">The list is being built: the reports are being read now, and papers appear here as they are confirmed. Check back tomorrow.</p>'; return; }
+    if (!out.length) { el.innerHTML = '<p class="note">Nothing matches. Try another state or word.</p>'; return; }
+    el.innerHTML = out.map(function (r) {
+      var place = [r.town, r.state].filter(Boolean).join(", ");
+      var what = (LABEL[r.kind] || r.kind) + (r.buyer && (r.kind === "sold" || r.kind === "merged") ? " to " + E(r.buyer) : "");
+      return '<div class="pw-row"><h3><span class="pw-kind ' + cls(r.kind) + '">' + E(LABEL[r.kind] || r.kind) + '</span>' + E(r.paper) + '</h3>' +
+        '<div class="pw-meta">' + (place ? E(place) + " · " : "") + what + '</div>' +
+        (r.readers ? '<div class="pw-readers"><b>' + Number(r.readers).toLocaleString("en-US") + ' readers</b> <span class="pw-src">as reported: &ldquo;' + E(r.readers_words) + '&rdquo;</span></div>' : '<div class="pw-readers pw-src">Readers: not given in the report</div>') +
+        '<div class="pw-src">Reported by <a href="' + E(r.source_url) + '" target="_blank" rel="noopener">' + E(r.source_name) + '</a>' + (r.reported ? ", " + day(r.reported) : "") + '</div></div>';
+    }).join("");
+  }
+  fetch(API).then(function (r) { return r.json(); }).then(function (d) {
+    rows = d.rows || [];
+    document.getElementById("pwN").textContent = (d.papers || 0).toLocaleString("en-US");
+    document.getElementById("pwR").textContent = d.readers_known ? Number(d.readers_known).toLocaleString("en-US") : "—";
+    document.getElementById("pwU").textContent = d.updated ? day(d.updated) : "today";
+    var states = {}; rows.forEach(function (r) { if (r.state) states[r.state] = 1; });
+    document.getElementById("pwState").innerHTML = '<option value="">All states</option>' + Object.keys(states).sort().map(function (s) { return '<option>' + s + '</option>'; }).join("");
+    draw();
+  }).catch(function () { document.getElementById("pwList").innerHTML = '<p class="note">The list could not load just now. Please try again in a minute.</p>'; });
+  ["pwKind", "pwState"].forEach(function (id) { document.getElementById(id).addEventListener("change", draw); });
+  document.getElementById("pwQ").addEventListener("input", draw);
+})();
+</script>
+</body>
+</html>

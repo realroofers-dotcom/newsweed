@@ -133,6 +133,20 @@ export async function onRequestGet(context) {
       );
     }
 
+    // ---- Smoker of the Month applications (smoker-1a, 2026-12-26) ----
+    if (type === "smokers") {
+      const recs = await readAll(context.env, "smk:");
+      const rows = recs
+        .map(r => r.data || {})
+        .sort((a, b) => (String(a.submitted) < String(b.submitted) ? 1 : -1))
+        .map(d => [d.submitted, d.status, d.name, d.age, d.place, d.email, d.phone, d.preference, d.when, d.started, d.first, "https://newsweed.com/api/smoker?img=" + d.id + "&admin="]);
+      return csvFile(
+        ["Submitted", "Status", "Name", "Age", "Place", "Email", "Phone", "Preference", "When", "Started", "First experience", "Picture (add your key at the end)"],
+        rows,
+        "newsweed-smokers-" + stamp() + ".csv"
+      );
+    }
+
     // ---- Chat members ----
     if (type === "members") {
       const recs = await readAll(context.env, "member:");

@@ -1,0 +1,97 @@
+<!-- BUILT 2026-12-26 · newsweed smoker-1a · Smoker of the Month + the form to apply (Mark). Applications: /api/smoker, private; people: smokers.js -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoker of the Month — Newsweed</title>
+<meta name="description" content="Meet Newsweed's Smoker of the Month, and apply to be the next one. Adults 21 and over.">
+<link rel="canonical" href="https://newsweed.com/smoker">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Newsweed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smoker of the Month — Newsweed">
+<meta property="og:description" content="Meet Newsweed's Smoker of the Month, and apply to be the next one. Adults 21 and over.">
+<meta property="og:url" content="https://newsweed.com/smoker">
+<meta property="og:image" content="https://newsweed.com/img/2026-12-26_smoker-of-the-month_eddy-arzoo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2470">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nw.css?v=4g">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>.sm-hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;margin:22px 0 30px}.sm-hero img{width:100%;aspect-ratio:7/8;object-fit:cover;border-radius:12px;display:block}.sm-month{font:600 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#058a44}.sm-hero h2{font:700 40px/1.05 var(--serif,Fraunces,serif);margin:6px 0 10px}.sm-hero p{font-size:19px;margin:0 0 6px}.sm-qa dt{font-weight:700;margin-top:12px}.sm-qa dd{margin:2px 0 0}.sm-ok{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}.sm-ok input{margin-top:3px}#smForm label.q{font-weight:600;font-size:14px;margin-top:4px}@media(max-width:640px){.sm-hero{grid-template-columns:1fr;gap:16px}.sm-hero h2{font-size:32px}}</style>
+</head>
+<body>
+<div id="nw-top"></div>
+
+<main class="page">
+  <h1>Smoker of the Month</h1>
+  <p class="lede">Every month we meet one of the people who read Newsweed. We don't promote use, and we don't talk down to anyone.</p>
+  <section id="smNow" aria-label="This month"></section>
+  <section id="smPast" aria-label="Past months"></section>
+
+  <form class="form box" id="smForm" style="padding:22px">
+    <h2 id="apply" style="margin:0 0 4px">Want to be next?</h2>
+    <p class="note" style="margin:0 0 10px">Send a picture and answer four questions. If you're picked, your name, age, picture and answers go on Newsweed, on the front page. We contact you first.</p>
+    <div class="row2">
+      <input type="text" id="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required maxlength="80">
+      <input type="number" id="age" placeholder="Your age (21 or over)" aria-label="Your age" min="21" max="120" required>
+    </div>
+    <div class="row2">
+      <input type="email" id="email" placeholder="Your email (private)" aria-label="Your email" autocomplete="email" required maxlength="120">
+      <input type="tel" id="phone" placeholder="Your phone (private)" aria-label="Your phone" autocomplete="tel" required maxlength="30">
+    </div>
+    <input type="text" id="place" placeholder="Town and state" aria-label="Town and state" required maxlength="80">
+    <label class="q" for="q1">What is your preference?</label><input type="text" id="q1" maxlength="400" required>
+    <label class="q" for="q2">When do you smoke?</label><input type="text" id="q2" maxlength="400" required>
+    <label class="q" for="q3">When did you start?</label><input type="text" id="q3" maxlength="400" required>
+    <label class="q" for="q4">What was your first experience?</label><textarea id="q4" maxlength="1500" required style="min-height:120px"></textarea>
+    <label class="q" for="photo">Your picture</label><input type="file" id="photo" accept="image/*" required>
+    <label class="sm-ok"><input type="checkbox" id="adult" required> <span>I am 21 or over.</span></label>
+    <label class="sm-ok"><input type="checkbox" id="okay" required> <span>The picture is of me, and if I'm picked, Newsweed may publish it with my name, age, town and answers.</span></label>
+    <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="btn" type="submit" id="smBtn">Send it in</button></div>
+    <div class="status" id="smStatus" role="status" aria-live="polite"></div>
+    <div class="fine">Your email and phone are never published. Changed your mind later? Write to us and your page comes down.</div>
+  </form>
+</main>
+
+<div id="nw-foot" data-build="Built 2026-12-26 · smoker-1a"></div>
+<script src="/nw.js?v=4q"></script>
+<script src="/smokers.js?v=1a"></script>
+<script>
+(function () {
+  var E = NW.esc, all = window.NW_SMOKERS || [];
+  function card(s, now) {
+    return '<div class="sm-hero"><img src="' + E(s.photo) + '" alt="' + E(s.name) + '"><div><div class="sm-month">' + E(s.month) + '</div><h2>' + E(s.name) + ', ' + E(s.age) + '</h2><p>' + E(s.line) + '</p>' + (s.bio ? '<p>' + E(s.bio) + '</p>' : '')
+      + (s.answers.length ? '<dl class="sm-qa">' + s.answers.map(function (a) { return '<dt>' + E(a[0]) + '</dt><dd>' + E(a[1]) + '</dd>'; }).join("") + '</dl>' : "") + (now ? '<p style="margin-top:14px"><a class="btn green" href="#apply">Apply to be next</a></p>' : "") + '</div></div>';
+  }
+  if (all[0]) document.getElementById("smNow").innerHTML = card(all[0], true);
+  if (all.length > 1) document.getElementById("smPast").innerHTML = '<h2>Past months</h2>' + all.slice(1).map(function (s) { return card(s, false); }).join("");
+  var form = document.getElementById("smForm");
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function picture(file) {   /* made smaller here; this also drops the hidden location a phone stores in the picture */
+    return new Promise(function (yes, no) {
+      var img = new Image(); img.onload = function () {
+        var k = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); yes(c.toDataURL("image/jpeg", 0.85).split(",")[1]);
+      }; img.onerror = function () { no(new Error("That picture does not open. Please use a JPG or PNG.")); }; img.src = URL.createObjectURL(file);
+    });
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("smBtn"), st = document.getElementById("smStatus");
+    btn.disabled = true; st.className = "status"; st.textContent = "Sending…";
+    picture(document.getElementById("photo").files[0]).then(function (image) {
+      return NW.post("/api/smoker", { name: v("name"), age: v("age"), email: v("email"), phone: v("phone"), place: v("place"), q1: v("q1"), q2: v("q2"), q3: v("q3"), q4: v("q4"), adult: document.getElementById("adult").checked, okay: document.getElementById("okay").checked, website: v("website"), image: image });
+    }).then(function (d) {
+      if (d.success) { form.reset(); st.textContent = "Thank you. We have it, and we will contact you if you're picked."; }
+      else { st.className = "status err"; st.textContent = d.error || "Something went wrong."; }
+    }).catch(function (x) { st.className = "status err"; st.textContent = /picture/.test(x.message) ? x.message : "Something went wrong. Please try again."; }).then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -36,6 +36,7 @@
     ["/dating.html", "Dating"],
     ["/writer.html?w=luis-orozco", "Medellín desk"],
     ["/writer.html", "Contributors"],
+    ["/smoker.html", "Smoker of the Month"],     // 2026-12-26 smoker-1a
     ["/story.html", "Tell your story"],          // 2026-12-04 story-1a
     ["/papers.html", "Papers closed & sold"],    // 2026-12-04 papers-1a
     ["/#tribal", "Tribal nations"],

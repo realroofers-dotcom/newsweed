@@ -110,6 +110,13 @@
       <div class="loading">Loading today's news…</div>
     </section>
 
+    <!-- 2026-12-26 smoker-1a (Mark: "i want on the front page of newsweed somewhere a smoker of the month"); the people are in smokers.js -->
+    <section class="block" id="smokerFront" hidden>
+      <div class="kicker green"><h2>Smoker of the Month</h2><span class="more"><a href="/smoker.html#apply">Be the next one →</a></span></div>
+      <a href="/smoker.html" id="smokerCard" class="smoker-card"></a>
+    </section>
+    <style>.smoker-card{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px;align-items:center;color:inherit;text-decoration:none}.smoker-card img{width:100%;aspect-ratio:7/8;object-fit:cover;border-radius:10px;display:block}.smoker-card .m{font:600 12px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#058a44}.smoker-card .n{font:700 32px/1.08 var(--serif,Fraunces,serif);margin:4px 0 6px}.smoker-card .l{font-size:17px;margin-bottom:14px}.smoker-card .b{display:block;font-size:15.5px;margin-top:6px}@media(max-width:480px){.smoker-card{grid-template-columns:128px minmax(0,1fr);gap:14px}.smoker-card{align-items:start}.smoker-card .n{font-size:25px}.smoker-card .l{font-size:15.5px;margin-bottom:10px}}</style>
+
     <!-- 2026-10-16 obituaries-1b: Mark: "an obit should be front page news focus on sports, entertainment, or music personalities or scientists" -->
     <section class="block" id="obits">
       <div class="kicker navy"><h2>Remembered</h2><span class="more"><a href="/obituaries.html">All obituaries →</a> · <a href="/obituaries.html#post">Post one free →</a></span></div>
@@ -274,11 +281,16 @@
 
 <div id="nw-foot" data-build="Built 2026-09-29 · index-3a"></div>
 
-<script src="/nw.js?v=4q"></script>
+<script src="/nw.js?v=4q"></script><script src="/smokers.js?v=1a"></script>
 <script src="/states-data.js?v=1a"></script><script src="/maps.js?v=1c"></script>
 <script>
 (function () {
   var E = NW.esc, U = NW.safeUrl;
+  var smoker = (window.NW_SMOKERS || [])[0];
+  if (smoker) {
+    document.getElementById("smokerCard").innerHTML = '<img src="' + E(smoker.photo) + '" alt="' + E(smoker.name) + '"><span><span class="m">' + E(smoker.month) + '</span><span class="n" style="display:block">' + E(smoker.name) + ', ' + E(smoker.age) + '</span><span class="l" style="display:block">' + E(smoker.line) + (smoker.bio ? ' <span class="b">' + E(smoker.bio) + '</span>' : '') + '</span><span class="btn green">Meet ' + E(smoker.name.split(' ')[0]) + '</span></span>';
+    document.getElementById("smokerFront").hidden = false;
+  }
 
   function li(it) {
     return '<li><a href="' + E(U(it.link)) + '" target="_blank" rel="noopener">' + E(it.title) + '</a>'
@@ -333,7 +345,7 @@
     row.innerHTML = '<h2 class="kicker" style="margin:0 0 8px">From Newsweed</h2><div class="lead-grid">' + OURS.map(function (s) {
       return '<a href="' + E(s.link) + '">' + E(s.title) + '<span class="src">' + E(s.source) + ' · ' + E(new Date(s.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })) + '</span></a>';
     }).join("") + '</div>';
-    lead.parentNode.insertBefore(row, lead.nextSibling);
+    lead.parentNode.insertBefore(row, document.getElementById("smokerFront").nextSibling);   /* smoker-1a: the Smoker of the Month sits right under the lead */
   }
   function loadFeed() {
     NW.get("/api/feed").then(function (d) {

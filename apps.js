@@ -49,6 +49,7 @@
     video: '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>',
     obits: '<path d="M12 3c1.6 2.1 2.6 3.5 2.6 5.1a2.6 2.6 0 0 1-5.2 0C9.4 6.5 10.4 5.1 12 3z"/><rect x="9.3" y="11" width="5.4" height="9.5" rx="1"/><path d="M6.5 20.5h11"/>',
     story: '<path d="M4 20.5h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17.5z"/><path d="M13.5 8.5l3 3"/><path d="M12 20.5h8"/>',   // 2026-12-04 story-1a: pen
+    smoker: '<path d="M3 16h12.5v3H3zM18 16h2.5v3H18z"/><path d="M16 13c0-2.6-3-2.2-3-4.8 0-1.5 1-2 1-3.7M19.5 13c0-3-1.8-3.6-1.8-6"/>',   // 2026-12-26 smoker-1a
     papers: '<path d="M4 5h12v14H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M16 8h4v8.5a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M7.5 8.5l5 5M12.5 8.5l-5 5"/>',   // 2026-12-04 papers-1a: newspaper crossed
     directory: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'
   };
@@ -59,6 +60,7 @@
     ["/dating.html", "Dating", "dating", "#c2185b"],
     ["/classifieds.html", "Classifieds", "classifieds", "#058a44"],
     ["/obituaries.html", "Obituaries", "obits", "#37474f"],   // 2026-10-16 obituaries-1a
+    ["/smoker.html", "Smoker", "smoker", "#058a44"],   // 2026-12-26 smoker-1a
     ["/story.html", "Tell your story", "story", "#c77f1c"],   // 2026-12-04 story-1a (Mark: attract people that have a story to tell)
     ["/states.html", "50 States", "states", "#2e3192"],
     ["/#markets", "Markets", "markets", "#0b6b3a"],
@@ -91,7 +93,7 @@
     ["/sections.html", "All sections", "directory", "#14150f"],   // 2026-10-16 sections-1a: the directory
     ["/editor.html", "About", "about", "#455a64"]
   ];
-  var FIRST = 11; // shown before "More"
+  var FIRST = 12; // shown before "More"
 
   // Small text ads, in rotation. Honest, labeled, one line each.
   var TEXT_ADS = [

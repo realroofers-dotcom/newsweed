@@ -61,10 +61,12 @@
   <h1>Tip queue</h1>
   <div class="sub">Nothing posts to Newsweed.com until you approve it here. Approving means the line seems reasonable enough to post — the site states plainly that tips are not validated, so you are not vouching for it. Reject anything naming a person or business in a way that could be defamatory if false.</div>
 
-  <div class="keybar">
-    <input type="password" id="adminKey" placeholder="Admin key" autocomplete="off">
-    <button id="loadBtn">Load queue</button>
-  </div>
+  <!-- admin-key-1a (2026-12-28, Mark: "i dont know if i renmeber the admin key"): a real sign-in form, so Chrome offers to save the key and fills it in next time -->
+  <form class="keybar" id="keyForm" onsubmit="return false">
+    <input type="text" name="username" value="newsweed-admin" autocomplete="username" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-5000px">
+    <input type="password" name="password" id="adminKey" placeholder="Admin key" autocomplete="current-password">
+    <button id="loadBtn" type="submit">Open the desk</button>
+  </form>
 
   <div id="out"><div class="note">Enter your admin key to see pending tips.</div></div>
 
@@ -237,6 +239,7 @@
       const res = await fetch("/api/tips?pending=1&admin=" + encodeURIComponent(key));
       const data = await res.json();
       if (data.error) { out.innerHTML = '<div class="err">' + esc(data.error) + '</div>'; return; }
+      if (window.PasswordCredential && saved !== key) { try { navigator.credentials.store(new PasswordCredential({ id: "newsweed-admin", password: key, name: "Newsweed desk" })); } catch (e) {} }   /* admin-key-1a: right key only */
       document.getElementById("exports").hidden = false;
       document.getElementById("cmAdmin").hidden = false;
       document.getElementById("chatAdmin").hidden = false;

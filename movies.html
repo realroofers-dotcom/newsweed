@@ -107,6 +107,15 @@
   /* Mark's reviews: added here as he writes them, newest first: { title, date, text } - his words only */
   /* review-1a (2026-11-20): Mark's first review, his words exactly as he sent them. {n} = his numbered source links. */
   var REVIEWS = [
+    /* review-6a (Mark 2027-01-01: 'here is a writing for today get it on newsweed and give me the link so i can put it on substack'): his words exactly; no star rating given, none shown */
+    { title: "Relevant to Mr. Irrelevant /movie revue/", sub: "Always Run to Breakfast",
+      by: "Newsweed.com and Mark Nejmeh", byLink: "https://marknejmeh.substack.com", date: "January 1, 2027",
+      paras: [
+        "Just saw Mr. Irrelevant, a factual sports tear-jerker that has everything a good cry needs.",
+        "The true story follows John Tuggle (David Corenswet), a handsome Cal Berkeley fullback who gets picked dead last in the 1983 NFL draft by the New York Giants, earning the #38 jersey. Early on, he gets dumped by his LA Raider cheerleader wife—a marriage he openly admits happened too young. While he fights to prove himself on the field, it is his Eastern European mother who steals the show with sheer spirit and guts, proving that family is real strength and offering a powerful example of what a true American family should look like.",
+        "Yet the real magic of the film is the true love that can only happen through music and sudden attraction, sparked when John meets Katie (Isabel May).",
+        "Ultimately, Mr. Irrelevant shines a light on ambition, success, and the raw reality of life, love, and death. Go see Mr. Irrelevant to learn what truly matters about love and family. Learn something for once."
+      ], sources: [] },
     /* review-4a (2026-12-28): Mark's review from his Substack of Dec 28, 2026, his words exactly; no star rating given, none shown. [[ ]] = the film title in italics, as he has it */
     { title: "The Debut: Why Throw It All Away?", sub: "\"Acting Can Make You Crazy?\"",
       by: "Newsweed.com and Mark Nejmeh", byLink: "https://substack.com/@marknejmeh", date: "December 28, 2026",
@@ -161,7 +170,7 @@
     var p = r.paras.map(function (t) {
       return '<p>' + E(t).replace(/\[\[(.+?)\]\]/g, '<i>$1</i>').replace(/\{(\d)(?::(\d))?\}/g, function (m, n, s) { var u = r.sources[(s || n) - 1]; return u ? '<sup><a href="' + E(u) + '" target="_blank" rel="noopener">[' + n + ']</a></sup>' : ''; }) + '</p>';
     }).join("");
-    return '<article style="margin-bottom:28px;padding-top:6px;border-top:1px solid #eee"><b style="font:800 24px/1.2 var(--serif)">' + E(r.title) + '</b>'
+    return '<article id="' + slugOf(r.title) + '" style="scroll-margin-top:84px;margin-bottom:28px;padding-top:6px;border-top:1px solid #eee"><b style="font:800 24px/1.2 var(--serif)">' + E(r.title) + '</b>'
       + (r.sub ? '<div style="font:italic 500 18px var(--serif);color:#444;margin:4px 0">' + E(r.sub) + '</div>' : '')
       + (r.stars ? '<div style="font:700 20px var(--sans);color:#c77f1c;letter-spacing:2px;margin:4px 0" aria-label="' + r.stars + ' stars">' + "★★★★★".slice(0, Math.floor(r.stars)) + (r.stars % 1 ? '½' : '') + '<span style="color:#ccc">' + "★★★★★".slice(Math.ceil(r.stars)) + '</span></div>' : '')
       + '<div style="font:500 12px var(--mono);color:#666">' + (r.stars ? r.stars + ' stars by ' : 'By ') + (r.byLink ? E(r.by).replace('Mark Nejmeh', '<a href="' + E(r.byLink) + '" target="_blank" rel="noopener">Mark Nejmeh</a>') : E(r.by || 'Mark Nejmeh')) + ' &middot; ' + E(r.date) + '</div>'
@@ -185,6 +194,10 @@
   }
   document.getElementById("revlist").innerHTML = REVIEWS.length ? REVIEWS.map(revHtml).join("")
     : '<p style="color:#666">Mark Nejmeh&rsquo;s reviews of the films in theaters appear here as he writes them.</p>';
+  /* link-1a (2027-01-01): every review has its own link, /movies#its-title; the list above loads late, so the page goes to it again then, unless the reader has moved */
+  var moved = false; ["wheel", "touchmove", "keydown"].forEach(function (e) { addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
+  function goToReview() { var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id); if (el && !moved) el.scrollIntoView(); }
+  goToReview(); addEventListener("load", goToReview); addEventListener("hashchange", function () { moved = false; goToReview(); });
   (function ratings() {
     var boxes = [].slice.call(document.querySelectorAll("#revlist .rr"));
     if (!boxes.length) return;
@@ -219,6 +232,7 @@
     }).join("") : '<p style="color:#666">The list of films is not available right now. <a href="' + AMC + '" target="_blank" rel="noopener">See what is playing at AMC Theatres &rarr;</a></p>';
     if (d && d.weekend) document.getElementById("mvsrc").textContent = "Every film on the weekend box-office chart for " + d.weekend + " (Box Office Mojo).";
     document.getElementById("mvsoon").innerHTML = soon.length ? soon.map(function (m) { return '<li><b>' + E(m.title) + '</b> &middot; opens ' + day(m.date) + (m.distributor && m.distributor !== '-' ? ' &middot; ' + E(m.distributor) : '') + (m.scale ? ' &middot; ' + E(m.scale) : '') + (m.genres ? ' &middot; <span style="color:#666">' + E(m.genres) + '</span>' : '') + '</li>'; }).join("") : '<li style="color:#666">Nothing listed for the next three weeks.</li>';
+    goToReview();
   }).catch(function () { document.getElementById("mvnow").innerHTML = '<p><a href="' + AMC + '" target="_blank" rel="noopener">See what is playing at AMC Theatres &rarr;</a></p>'; });
 
   var data = { actors: [], directors: [], films: [] }, cur = "actors", list = document.getElementById("tallist"), form = document.getElementById("talform");
